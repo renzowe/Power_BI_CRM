@@ -1,0 +1,114 @@
+table Fact_Ventas
+	lineageTag: 206aaf1c-b297-49fa-888f-4173b84bb034
+
+	column detalle_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d20fd21-e051-4ba3-9563-caa79fbdca6b
+		summarizeBy: sum
+		sourceColumn: detalle_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a7f4a8-f5d4-417a-b441-c356131a310d
+		summarizeBy: sum
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8304022b-a4db-4eef-8ed4-f46e2e0ea132
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ec8ebc7-c7ea-445d-844f-0de05c9c5dd5
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_unitario
+		dataType: double
+		lineageTag: c245a7e0-5016-4ee7-99d2-2ca4fa9e6547
+		summarizeBy: sum
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descuento_linea
+		dataType: double
+		lineageTag: e4bb5f99-052f-4f1e-9bb4-182e968883ef
+		summarizeBy: sum
+		sourceColumn: descuento_linea
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pedidos.cliente_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 11385456-d09d-4647-9127-62542ab1be5f
+		summarizeBy: none
+		sourceColumn: Pedidos.cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pedidos.fecha_pedido'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61424496-4c43-4f0e-a2b9-14a38696fc2d
+		summarizeBy: none
+		sourceColumn: Pedidos.fecha_pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Pedidos.canal'
+		dataType: string
+		lineageTag: 602ea686-b057-4e66-b259-273de8a235e3
+		summarizeBy: none
+		sourceColumn: Pedidos.canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pedidos.estado'
+		dataType: string
+		lineageTag: d8b4847e-6901-478b-a8a6-d5611a93597f
+		summarizeBy: none
+		sourceColumn: Pedidos.estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = DetallePedido,
+				    #"Consultas combinadas" = Table.NestedJoin(Origen, {"pedido_id"}, Pedidos, {"pedido_id"}, "Pedidos", JoinKind.LeftOuter),
+				    #"Se expandió Pedidos" = Table.ExpandTableColumn(#"Consultas combinadas", "Pedidos", {"cliente_id", "fecha_pedido", "canal", "estado", "descuento_total"}, {"Pedidos.cliente_id", "Pedidos.fecha_pedido", "Pedidos.canal", "Pedidos.estado", "Pedidos.descuento_total"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió Pedidos",{"Pedidos.descuento_total"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas quitadas",null,"Sin especificar",Replacer.ReplaceValue,{"Pedidos.canal"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado", each true)
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

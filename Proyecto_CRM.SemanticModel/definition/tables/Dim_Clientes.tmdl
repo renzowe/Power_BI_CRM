@@ -1,0 +1,92 @@
+table Dim_Clientes
+	lineageTag: 22c764ca-4538-4950-9fb1-b88e3546df81
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 93d16c19-7a4b-4889-8b36-7503ca7ed788
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: e21f1c0a-fbf5-441e-80eb-486d107d6ddf
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column apellido
+		dataType: string
+		lineageTag: 3a30856e-be7b-457b-86d2-65e223fed39d
+		summarizeBy: none
+		sourceColumn: apellido
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: da80db18-8e76-4d5c-a1cb-ef5482de76de
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: e50f7753-f424-4477-b2ca-3583bdceebe7
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_registro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: acf0afc9-a764-4f6c-b611-ac2b95c4aee5
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+		variation Variación
+			isDefault
+			relationship: 4e5ce044-fb0c-4352-9a10-09a724f1221a
+			defaultHierarchy: LocalDateTable_ecda17c1-b0b9-444f-b5bb-088bd743ada8.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column canal_preferido
+		dataType: string
+		lineageTag: c261d580-6a33-47fd-84a8-c28455c4a76d
+		summarizeBy: none
+		sourceColumn: canal_preferido
+
+		annotation SummarizationSetBy = Automatic
+
+	column activo
+		dataType: string
+		lineageTag: 8a61e15a-f523-4758-8a5f-5d00d835769b
+		summarizeBy: none
+		sourceColumn: activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Clientes,
+				    #"Valor reemplazado" = Table.ReplaceValue(Origen,null,"Sin especificar",Replacer.ReplaceValue,{"canal_preferido"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado",{{"activo", type text}}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Tipo cambiado","true","Si",Replacer.ReplaceText,{"activo"}),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","false","No",Replacer.ReplaceText,{"activo"})
+				in
+				    #"Valor reemplazado2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

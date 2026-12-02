@@ -1,0 +1,86 @@
+expression Clientes =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_Clientes = SQLCRM_Practica{[Schema="dbo",Item="Clientes"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_Clientes,{"ContactosCampana", "Pedidos"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: a6011caa-b2fc-4f24-a5c4-9a0e07b0df90
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Campanas =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_Campanas = SQLCRM_Practica{[Schema="dbo",Item="Campanas"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_Campanas,{"ContactosCampana"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 4075fa54-9dda-48b3-b854-8489d8fba7fd
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression ContactosCampana =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_ContactosCampana = SQLCRM_Practica{[Schema="dbo",Item="ContactosCampana"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_ContactosCampana,{"Campanas", "Clientes"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 0bf21623-070f-42c0-a667-84a1f8b5c5cd
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression DetallePedido =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_DetallePedido = SQLCRM_Practica{[Schema="dbo",Item="DetallePedido"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_DetallePedido,{"Productos", "Pedidos"}),
+		    #"Filas filtradas" = Table.SelectRows(#"Columnas quitadas", each true)
+		in
+		    #"Filas filtradas"
+	lineageTag: b99ea612-3caa-44ca-8e60-0a240b142cb2
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Pedidos =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_Pedidos = SQLCRM_Practica{[Schema="dbo",Item="Pedidos"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_Pedidos,{"DetallePedido", "Clientes"}),
+		    #"Filas filtradas" = Table.SelectRows(#"Columnas quitadas", each true)
+		in
+		    #"Filas filtradas"
+	lineageTag: c1aeae2f-cb3b-48a1-a300-c78170f7b5fd
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Productos =
+		let
+		    Origen = Sql.Databases("localhost"),
+		    SQLCRM_Practica = Origen{[Name="SQLCRM_Practica"]}[Data],
+		    dbo_Productos = SQLCRM_Practica{[Schema="dbo",Item="Productos"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_Productos,{"DetallePedido"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 395e0eaa-ccdd-47a2-9612-b6f8f2765af5
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

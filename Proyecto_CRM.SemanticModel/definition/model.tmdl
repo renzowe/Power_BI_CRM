@@ -1,0 +1,28 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Clientes","Campanas","ContactosCampana","DetallePedido","Pedidos","Productos","Fact_Ventas","Dim_Clientes","Dim_Productos","Dim_Fecha","Dim_Campana","Fact_Contactos_Campana","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Ventas
+ref table DateTableTemplate_a3539dbf-0efd-469e-913c-8c77185f62f4
+ref table Dim_Clientes
+ref table LocalDateTable_ecda17c1-b0b9-444f-b5bb-088bd743ada8
+ref table Dim_Productos
+ref table Dim_Fecha
+ref table Dim_Campana
+ref table LocalDateTable_0440d9e6-e4ee-47ee-ad19-efeec7b6c8f1
+ref table LocalDateTable_d8d2abd7-1b1f-4608-8023-89749a959eb4
+ref table Fact_Contactos_Campana
+ref table Medidas
+
+ref cultureInfo es-ES
+

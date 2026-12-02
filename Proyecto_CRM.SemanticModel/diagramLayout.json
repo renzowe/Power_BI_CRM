@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 292.88583313937369,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1055.5975705946078,
+            "y": 8.45599888343338
+          },
+          "nodeIndex": "Dim_Clientes",
+          "nodeLineageTag": "22c764ca-4538-4950-9fb1-b88e3546df81",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 640.3832415798588,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Fecha",
+          "nodeLineageTag": "7fc06f04-924f-4da8-865d-cc5f4ca350b0",
+          "size": {
+            "height": 318.96121378262524,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 155.3175742073376,
+            "y": 85.0498186247677
+          },
+          "nodeIndex": "Dim_Productos",
+          "nodeLineageTag": "85bbf147-9ca9-4147-993b-22eb4d162bcf",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 411.17063840469581,
+            "y": 508.44000523443935
+          },
+          "nodeIndex": "Fact_Ventas",
+          "nodeLineageTag": "206aaf1c-b297-49fa-888f-4173b84bb034",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1393.9753075159745,
+            "y": 30.293772705732522
+          },
+          "nodeIndex": "Dim_Campana",
+          "nodeLineageTag": "3d31fd5a-3f74-404f-85b0-ebfcc71b4d42",
+          "size": {
+            "height": 350.83998325150048,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 976.56573692089273,
+            "y": 523.43335658465821
+          },
+          "nodeIndex": "Fact_Contactos_Campana",
+          "nodeLineageTag": "5b078122-bca6-4186-8f39-a68277b61e5b",
+          "size": {
+            "height": 314.27999441716679,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1545.5502099826379,
+            "y": 450.55879853979934
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "e877ef1b-e9fa-4ffe-a2df-e7d8ef6cb0b2",
+          "size": {
+            "height": 330.26373375573939,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 79.553182037699926,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

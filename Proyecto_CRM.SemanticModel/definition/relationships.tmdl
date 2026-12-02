@@ -1,0 +1,45 @@
+relationship 4e5ce044-fb0c-4352-9a10-09a724f1221a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Clientes.fecha_registro
+	toColumn: LocalDateTable_ecda17c1-b0b9-444f-b5bb-088bd743ada8.Date
+
+relationship dfd84b23-00ca-443c-af3f-095ccde31225
+	fromColumn: Fact_Ventas.producto_id
+	toColumn: Dim_Productos.producto_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b6251162-cf03-437a-82d6-767e765b66e3
+	fromColumn: Fact_Ventas.'Pedidos.cliente_id'
+	toColumn: Dim_Clientes.cliente_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship db38539d-66a9-0961-ceae-dcb2aae35f06
+	fromColumn: Fact_Ventas.'Pedidos.fecha_pedido'
+	toColumn: Dim_Fecha.Fecha
+
+relationship 2b5ba43b-b2ed-46b9-911f-47ac6ed536cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Campana.fecha_inicio
+	toColumn: LocalDateTable_0440d9e6-e4ee-47ee-ad19-efeec7b6c8f1.Date
+
+relationship d1019728-65a8-4127-a4bf-cd5cfed922f0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Campana.fecha_fin
+	toColumn: LocalDateTable_d8d2abd7-1b1f-4608-8023-89749a959eb4.Date
+
+relationship 31ddcf5d-b2bc-4d16-82fc-a5bfe4547bbb
+	fromColumn: Fact_Contactos_Campana.campana_id
+	toColumn: Dim_Campana.campana_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0976dece-b3b3-ee6f-4d17-877c64c77c73
+	fromColumn: Fact_Contactos_Campana.fecha_contacto
+	toColumn: Dim_Fecha.Fecha
+
+relationship 9a489887-2c7c-5f0e-9c9c-7c15f40edcd7
+	fromColumn: Fact_Contactos_Campana.cliente_id
+	toColumn: Dim_Clientes.cliente_id
+

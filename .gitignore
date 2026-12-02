@@ -1,0 +1,13 @@
+# Power BI Project (PBIP)
+# Caché local del modelo: contiene una copia de los datos y se regenera al abrir el proyecto
+**/.pbi/cache.abf
+# Configuración propia de cada equipo
+**/.pbi/localSettings.json
+
+# Notas de trabajo
+Instrucciones_DB_CRM.txt
+
+# Archivos temporales de Windows y Office
+Thumbs.db
+Desktop.ini
+~$*

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "241bb037ca40280e1b58",
+  "position": {
+    "x": 432,
+    "y": 452,
+    "z": 12000,
+    "height": 252,
+    "width": 832,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campana"
+                    }
+                  },
+                  "Property": "nombre_campana"
+                }
+              },
+              "queryRef": "Dim_Campana.nombre_campana",
+              "nativeQueryRef": "Campaña",
+              "displayName": "Campaña"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Campana"
+                    }
+                  },
+                  "Property": "canal"
+                }
+              },
+              "queryRef": "Dim_Campana.canal",
+              "nativeQueryRef": "Canal",
+              "displayName": "Canal"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Campana"
+                        }
+                      },
+                      "Property": "incentivo"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Dim_Campana.incentivo)",
+              "nativeQueryRef": "Incentivo",
+              "displayName": "Incentivo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total_Contactos"
+                }
+              },
+              "queryRef": "Medidas.Total_Contactos",
+              "nativeQueryRef": "Contactos",
+              "displayName": "Contactos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Tasa_Respuesta"
+                }
+              },
+              "queryRef": "Medidas.%Tasa_Respuesta",
+              "nativeQueryRef": "%Respuesta",
+              "displayName": "%Respuesta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Conversión"
+                }
+              },
+              "queryRef": "Medidas.%Conversión",
+              "nativeQueryRef": "%Conversión"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Uplift_Conversión"
+                }
+              },
+              "queryRef": "Medidas.Uplift_Conversión",
+              "nativeQueryRef": "Uplift (p.p.)",
+              "displayName": "Uplift (p.p.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Importe_Incremental"
+                }
+              },
+              "queryRef": "Medidas.Importe_Incremental",
+              "nativeQueryRef": "Importe Incremental",
+              "displayName": "Importe Incremental"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Importe_por_Contacto"
+                }
+              },
+              "queryRef": "Medidas.Importe_por_Contacto",
+              "nativeQueryRef": "Importe por Contacto",
+              "displayName": "Importe por Contacto"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranking de campañas por impacto'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Uplift e importe incremental frente al grupo Control'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

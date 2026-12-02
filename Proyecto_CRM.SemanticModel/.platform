@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Proyecto_CRM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4215f86e-9d03-46e5-8797-8d875ee8331a"
+  }
+}

@@ -1,0 +1,473 @@
+table Medidas
+	lineageTag: e877ef1b-e9fa-4ffe-a2df-e7d8ef6cb0b2
+
+	measure Total_Ventas =
+			CALCULATE(
+			    SUMX(
+			    Fact_Ventas,(Fact_Ventas[cantidad]*Fact_Ventas[precio_unitario])-Fact_Ventas[descuento_linea]),
+			    Fact_Ventas[Pedidos.estado]="Entregado"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: 629d95d8-7383-4326-9fd1-1a69fbbaa987
+
+	measure 'Total Importe Campañas' = SUM(Fact_Contactos_Campana[importe_compra])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Campañas
+		lineageTag: 4109d025-f13a-4151-882f-30561088a01d
+
+	measure Total_Unidades_Vendidas =
+			CALCULATE(
+			    SUM(Fact_Ventas[cantidad]),
+			    Fact_Ventas[Pedidos.estado]="Entregado"
+			)
+		formatString: #,0
+		displayFolder: Ventas
+		lineageTag: d3c22ef2-d45f-4b73-abae-b065157a6016
+
+	/// Todos los pedidos, en cualquier estado
+	measure Total_Pedidos = DISTINCTCOUNT(Fact_Ventas[pedido_id])
+		formatString: #,0
+		displayFolder: Ventas
+		lineageTag: e2e7a4d4-f808-48c3-bddb-6fc220d5bd69
+
+	measure Ticket_Promedio =
+			DIVIDE(
+			    [Total_Ventas],
+			    [Pedidos_Entregados]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: c7301897-5299-47e3-9396-9701dca089bb
+
+	measure Costo_Total =
+			CALCULATE(
+			    SUMX(
+			        Fact_Ventas,
+			        Fact_Ventas[cantidad]*RELATED(Dim_Productos[costo_unitario])
+			    ), Fact_Ventas[Pedidos.estado]="Entregado"
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: 48e72ea0-a6ff-454b-a4a0-e27cc4e72cd7
+
+	measure Margen_Bruto = [Total_Ventas] - [Costo_Total]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: d74338e2-3402-42ff-9100-85f850418cc8
+
+	measure %Margen =
+			DIVIDE(
+			    [Margen_Bruto],
+			    [Total_Ventas],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ventas
+		lineageTag: cf31b78d-ce7f-40d8-a5eb-1d4f4b72f572
+
+	measure Total_Descuento =
+			CALCULATE(
+			    SUM(Fact_Ventas[descuento_linea]),
+			    Fact_Ventas[Pedidos.estado]="Entregado"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: 0ec26c93-e980-42c6-87e2-01b7e5051668
+
+	measure %Descuento_Ventas =
+			VAR VentasBrutas = [Total_Ventas]+[Total_Descuento]
+			RETURN
+			DIVIDE(
+			    [Total_Descuento],
+			    VentasBrutas,
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ventas
+		lineageTag: 50d87d0e-a09e-44bc-810e-e17b10a895b6
+
+	measure Ventas_MoM =
+			CALCULATE(
+			    [Total_Ventas],
+			    PREVIOUSMONTH(Dim_Fecha[Fecha])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: 843a3b49-0efb-46ec-9fe0-85fc15b0c8dc
+
+	measure Variación_MoM =
+			var VentasActuales = [Total_Ventas]
+			var VentasAnteriores = [Ventas_MoM]
+			RETURN
+			    IF(
+			        ISBLANK(VentasAnteriores),
+			        BLANK(),
+			        VentasActuales - VentasAnteriores
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: ad6d1b12-a218-4a3d-86d7-3fc49b5e466e
+
+	/// Queda en blanco cuando no hay mes anterior con ventas
+	measure %Variación_MoM =
+			DIVIDE(
+			    [Variación_MoM],
+			    [Ventas_MoM]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ventas
+		lineageTag: 9c5f5a85-b658-47db-8185-e04fc00255c8
+
+	measure Pedidos_Entregados =
+			CALCULATE(
+			    DISTINCTCOUNT(Fact_Ventas[pedido_id]),
+			    Fact_Ventas[Pedidos.estado]="Entregado"
+			)
+		formatString: #,0
+		displayFolder: Ventas
+		lineageTag: 0d569006-c5b7-4b39-865d-edaa1dc75f52
+
+	measure %Pedidos_Cancelados_Devueltos =
+			VAR NoConcretados =
+			    CALCULATE(
+			        DISTINCTCOUNT(Fact_Ventas[pedido_id]),
+			        Fact_Ventas[Pedidos.estado] IN {"Cancelado","Devuelto"}
+			    )
+			RETURN
+			DIVIDE(
+			    NoConcretados + 0,
+			    [Total_Pedidos]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Ventas
+		lineageTag: 89b1489e-d247-47d7-b3db-e0757ddaaf92
+
+	measure Ventas_Acumuladas_Año =
+			TOTALYTD(
+			    [Total_Ventas],
+			    Dim_Fecha[Fecha]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ventas
+		lineageTag: 4adba0fe-25dc-4340-9109-792e450f9536
+
+	/// Clientes registrados; no lo filtran las fechas
+	measure Total_Clientes = COUNTROWS(Dim_Clientes)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: dd728d30-6ae6-4b83-bfb2-08c05728c496
+
+	measure Clientes_Activos =
+			CALCULATE(
+			    COUNTROWS(Dim_Clientes),
+			    Dim_Clientes[activo]="Si"
+			)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 7a514b53-26b7-4985-b65b-bf11ee4a6652
+
+	measure Clientes_Compradores =
+			CALCULATE(
+			    DISTINCTCOUNT(Fact_Ventas[Pedidos.cliente_id]),
+			    Fact_Ventas[Pedidos.estado]="Entregado"
+			)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 17a07f54-4d77-461c-80ec-7b9f860e3c4e
+
+	measure Clientes_Sin_Compra = [Total_Clientes] - [Clientes_Compradores]
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: f723266b-6e9d-4f02-80dc-10f82d989c5c
+
+	/// Clientes cuya primera compra entregada cae dentro del periodo filtrado
+	measure Clientes_Nuevos =
+			
+			VAR FechaMin = MIN(Dim_Fecha[Fecha])
+			VAR FechaMax = MAX(Dim_Fecha[Fecha])
+			VAR Compradores =
+			    CALCULATETABLE(
+			        VALUES(Fact_Ventas[Pedidos.cliente_id]),
+			        Fact_Ventas[Pedidos.estado]="Entregado"
+			    )
+			RETURN
+			COUNTROWS(
+			    FILTER(
+			        Compradores,
+			        VAR Cliente = Fact_Ventas[Pedidos.cliente_id]
+			        VAR PrimeraCompra =
+			            CALCULATE(
+			                MIN(Fact_Ventas[Pedidos.fecha_pedido]),
+			                REMOVEFILTERS(),
+			                Fact_Ventas[Pedidos.cliente_id] = Cliente,
+			                Fact_Ventas[Pedidos.estado]="Entregado"
+			            )
+			        RETURN PrimeraCompra >= FechaMin && PrimeraCompra <= FechaMax
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 6d48a8e0-9793-4f17-a6d5-add04db52a48
+
+	/// Compradores con más de un pedido entregado en el periodo
+	measure Clientes_Recurrentes =
+			
+			VAR Compradores =
+			    CALCULATETABLE(
+			        VALUES(Fact_Ventas[Pedidos.cliente_id]),
+			        Fact_Ventas[Pedidos.estado]="Entregado"
+			    )
+			RETURN
+			COUNTROWS(
+			    FILTER(
+			        Compradores,
+			        VAR Cliente = Fact_Ventas[Pedidos.cliente_id]
+			        VAR PrimeraCompra =
+			            CALCULATE(
+			                MIN(Fact_Ventas[Pedidos.fecha_pedido]),
+			                REMOVEFILTERS(),
+			                Fact_Ventas[Pedidos.cliente_id] = Cliente,
+			                Fact_Ventas[Pedidos.estado]="Entregado"
+			            )
+			        VAR UltimaCompraPeriodo =
+			            CALCULATE(
+			                MAX(Fact_Ventas[Pedidos.fecha_pedido]),
+			                Fact_Ventas[Pedidos.estado]="Entregado"
+			            )
+			        RETURN UltimaCompraPeriodo > EOMONTH(PrimeraCompra, 0)
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 7b03d805-a5d5-4dca-af93-86e2e956951b
+
+	measure %Clientes_Recurrentes =
+			DIVIDE(
+			    [Clientes_Recurrentes],
+			    [Clientes_Compradores]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Clientes
+		lineageTag: ab07af2a-8df3-4a87-9c8e-121b5113bc2f
+
+	measure Pedidos_por_Cliente =
+			DIVIDE(
+			    [Pedidos_Entregados],
+			    [Clientes_Compradores]
+			)
+		formatString: #,0.00
+		displayFolder: Clientes
+		lineageTag: eba036ef-f7f6-400c-ad4e-9bc7eb9f5746
+
+	measure Ventas_por_Cliente =
+			DIVIDE(
+			    [Total_Ventas],
+			    [Clientes_Compradores]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Clientes
+		lineageTag: 37241615-ee29-4aaf-9b8b-b50efd3b4c69
+
+	/// Días entre la última compra entregada del cliente y el último pedido registrado en los datos. Usar por cliente.
+	measure Dias_Desde_Ultima_Compra =
+			VAR UltimaCompra =
+			    CALCULATE(
+			        MAX(Fact_Ventas[Pedidos.fecha_pedido]),
+			        Fact_Ventas[Pedidos.estado]="Entregado"
+			    )
+			VAR FechaCorte =
+			    CALCULATE(
+			        MAX(Fact_Ventas[Pedidos.fecha_pedido]),
+			        REMOVEFILTERS()
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(UltimaCompra),
+			    INT(FechaCorte - UltimaCompra)
+			)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: b6c123ea-a914-45d0-b91b-15db31a01b61
+
+	measure Total_Contactos = COUNTROWS(Fact_Contactos_Campana)
+		formatString: #,0
+		displayFolder: Campañas
+		lineageTag: 4fe8ba66-1d3a-4a66-bbdb-5b11d868fd9a
+
+	measure Clientes_Contactados = DISTINCTCOUNT(Fact_Contactos_Campana[cliente_id])
+		formatString: #,0
+		displayFolder: Campañas
+		lineageTag: 0901aa8a-3b53-4773-8e21-7edaa1920a6d
+
+	measure Total_Respuestas =
+			CALCULATE(
+			    COUNTROWS(Fact_Contactos_Campana),
+			    Fact_Contactos_Campana[respondio]="Si"
+			)
+		formatString: #,0
+		displayFolder: Campañas
+		lineageTag: 2b1a75a0-f064-4673-9262-15dd7523539c
+
+	measure %Tasa_Respuesta =
+			DIVIDE(
+			    [Total_Respuestas] + 0,
+			    [Total_Contactos]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Campañas
+		lineageTag: 2f79d268-45ac-4195-8eaf-2348fd4e7e90
+
+	measure Compras_Post_Campaña =
+			CALCULATE(
+			    COUNTROWS(Fact_Contactos_Campana),
+			    Fact_Contactos_Campana[compro_despues]="Si"
+			)
+		formatString: #,0
+		displayFolder: Campañas
+		lineageTag: a722dc34-f36c-42a1-86e8-c53f7e171958
+
+	measure %Conversión =
+			DIVIDE(
+			    [Compras_Post_Campaña] + 0,
+			    [Total_Contactos]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Campañas
+		lineageTag: ffcd0010-7856-4dcb-b6bc-5a4a487ade4d
+
+	measure %Conversión_Respondieron =
+			DIVIDE(
+			    CALCULATE(
+			        [Compras_Post_Campaña],
+			        Fact_Contactos_Campana[respondio]="Si"
+			    ) + 0,
+			    [Total_Respuestas]
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Campañas
+		lineageTag: 22639dba-f8a5-4a53-861c-a7c10623b7a0
+
+	measure Importe_por_Contacto =
+			DIVIDE(
+			    [Total Importe Campañas],
+			    [Total_Contactos]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Campañas
+		lineageTag: 6797e3a5-cc5d-4653-a63c-834be1ca7ae1
+
+	measure Importe_por_Comprador =
+			DIVIDE(
+			    [Total Importe Campañas],
+			    [Compras_Post_Campaña]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Campañas
+		lineageTag: 39a05524-fb0f-44a7-ab7d-043481ec2945
+
+	measure %Conversión_Tratamiento =
+			
+			CALCULATE(
+			    [%Conversión],
+			    REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			    Fact_Contactos_Campana[grupo_experimento] = "Tratamiento"
+			)
+		formatString: 0.00 %
+		displayFolder: Campañas
+		lineageTag: c06952a7-d2a3-4f23-8858-fc69580e40af
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure %Conversión_Control =
+			
+			CALCULATE(
+			    [%Conversión],
+			    REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			    Fact_Contactos_Campana[grupo_experimento] = "Control"
+			)
+		formatString: 0.00 %
+		displayFolder: Campañas
+		lineageTag: bef91422-57ff-41df-ae2e-9d17d387fada
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Puntos de conversión que gana el grupo Tratamiento sobre el grupo Control
+	measure Uplift_Conversión =
+			
+			VAR ContactosTratamiento =
+			    CALCULATE(
+			        [Total_Contactos],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Tratamiento"
+			    )
+			VAR ContactosControl =
+			    CALCULATE(
+			        [Total_Contactos],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Control"
+			    )
+			RETURN
+			IF(
+			    ContactosTratamiento > 0 && ContactosControl > 0,
+			    [%Conversión_Tratamiento] - [%Conversión_Control]
+			)
+		formatString: +0.00 %;-0.00 %;0.00 %
+		displayFolder: Campañas
+		lineageTag: 2a7542e1-3107-40fc-acef-cd60e223d85e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Importe atribuible a la campaña: diferencia de importe por contacto (Tratamiento - Control) por los contactos de Tratamiento
+	measure Importe_Incremental =
+			
+			VAR ImporteTratamiento =
+			    CALCULATE(
+			        [Total Importe Campañas],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Tratamiento"
+			    )
+			VAR ContactosTratamiento =
+			    CALCULATE(
+			        [Total_Contactos],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Tratamiento"
+			    )
+			VAR ImporteControl =
+			    CALCULATE(
+			        [Total Importe Campañas],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Control"
+			    )
+			VAR ContactosControl =
+			    CALCULATE(
+			        [Total_Contactos],
+			        REMOVEFILTERS(Fact_Contactos_Campana[grupo_experimento]),
+			        Fact_Contactos_Campana[grupo_experimento] = "Control"
+			    )
+			RETURN
+			IF(
+			    ContactosTratamiento > 0 && ContactosControl > 0,
+			    (
+			        DIVIDE(ImporteTratamiento, ContactosTratamiento)
+			            - DIVIDE(ImporteControl, ContactosControl)
+			    ) * ContactosTratamiento
+			)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Campañas
+		lineageTag: 9de8eb7f-a876-48f3-b41d-8eb06e421f90
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

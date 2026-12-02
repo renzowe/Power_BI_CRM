@@ -1,0 +1,244 @@
+table Dim_Fecha
+	lineageTag: 7fc06f04-924f-4da8-865d-cc5f4ca350b0
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 0e0ca9e1-6805-42ea-baac-b9d0d03a7d5f
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaSK
+		dataType: string
+		lineageTag: bfc7760e-a463-4539-a850-37fba33d5d4d
+		summarizeBy: none
+		sourceColumn: FechaSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Año
+		dataType: int64
+		formatString: 0
+		lineageTag: ebf10145-3e79-4f7e-9bb6-8cc01d319366
+		summarizeBy: sum
+		sourceColumn: #Año
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab6f064-f487-438d-9ae9-4cc1ac6edc2c
+		summarizeBy: sum
+		sourceColumn: #Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 79f48dd6-324e-4074-8e4c-ca19d69ab01f
+		summarizeBy: sum
+		sourceColumn: #Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Día
+		dataType: int64
+		formatString: 0
+		lineageTag: 4791f913-6247-4814-850d-284401713ab1
+		summarizeBy: sum
+		sourceColumn: #Día
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: a8802e7a-782a-440d-9921-904d08140e20
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 4bfdf3c1-3e1c-4c63-ab41-22dfec5d3ed3
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: #Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesCorto
+		dataType: string
+		lineageTag: ac9a861f-cca0-450e-b464-1011c053137c
+		summarizeBy: none
+		sourceColumn: MesCorto
+		sortByColumn: #Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column #DíaSemana
+		dataType: double
+		lineageTag: 58617c74-1dcd-47b0-bacc-7cbd264140c3
+		summarizeBy: sum
+		sourceColumn: #DíaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column #SemanaAño
+		dataType: int64
+		formatString: 0
+		lineageTag: 9812b701-e823-41cc-9b7f-4f63ab8be372
+		summarizeBy: sum
+		sourceColumn: #SemanaAño
+
+		annotation SummarizationSetBy = Automatic
+
+	column #SemanaMes
+		dataType: int64
+		formatString: 0
+		lineageTag: fe9470ce-0414-458f-afbd-14263c217e5d
+		summarizeBy: sum
+		sourceColumn: #SemanaMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column CierreSemana
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 29cdae3d-ff72-43e9-b35b-fa20a594aea2
+		summarizeBy: none
+		sourceColumn: CierreSemana
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column #DíaAño
+		dataType: int64
+		formatString: 0
+		lineageTag: 08d0f907-86ad-4e71-a8f5-bb31e3aef15b
+		summarizeBy: sum
+		sourceColumn: #DíaAño
+
+		annotation SummarizationSetBy = Automatic
+
+	column Día
+		dataType: string
+		lineageTag: 35c3261f-e7e7-4341-a555-04390ff0dd64
+		summarizeBy: none
+		sourceColumn: Día
+
+		annotation SummarizationSetBy = Automatic
+
+	column DíaCorto
+		dataType: string
+		lineageTag: 15cfea74-0def-41e3-93a1-f2477291d25f
+		summarizeBy: none
+		sourceColumn: DíaCorto
+
+		annotation SummarizationSetBy = Automatic
+
+	column AñoTrimestre
+		dataType: string
+		lineageTag: 2f5aebec-ed6a-40e6-b127-291102752b97
+		summarizeBy: none
+		sourceColumn: AñoTrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año#Mes
+		dataType: string
+		lineageTag: 964056d6-eec3-4232-85a3-a7196635c0f9
+		summarizeBy: none
+		sourceColumn: Año#Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AñoMesCorto
+		dataType: string
+		lineageTag: 33df80e1-943f-4850-84b8-0c098367e224
+		summarizeBy: none
+		sourceColumn: AñoMesCorto
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4c4cc5f-7e9a-40cd-9696-3e17f5115483
+		summarizeBy: none
+		sourceColumn: InicioMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FinMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04e0c3ae-66e3-42f1-89a0-fda0d4afa1de
+		summarizeBy: none
+		sourceColumn: FinMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Fecha = m
+		mode: import
+		source =
+				let
+				    Source = #"Fact_Ventas"[Pedidos.fecha_pedido],
+				    FechaInicio = #date(Date.Year(List.Min(Source)),1,1),
+				    FechaFinal = #date(Date.Year(List.Max(Source)),12,31),
+				    ListaInicioFinal = {Number.From(FechaInicio)..Number.From(FechaFinal)},
+				    #"Converted to Table" = Table.FromList(ListaInicioFinal, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Column1", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Fecha"}}),
+				    #"Added Custom Column" = Table.AddColumn(#"Renamed Columns", "Custom", each Text.Combine({Date.ToText([Fecha], "yyyy"), Date.ToText([Fecha], "MM"), Date.ToText([Fecha], "dd")}), type text),
+				    #"Inserted Year" = Table.AddColumn(#"Added Custom Column", "Year", each Date.Year([Fecha]), Int64.Type),
+				    #"Inserted Quarter" = Table.AddColumn(#"Inserted Year", "Quarter", each Date.QuarterOfYear([Fecha]), Int64.Type),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Quarter", "Month", each Date.Month([Fecha]), Int64.Type),
+				    #"Inserted Day" = Table.AddColumn(#"Inserted Month", "Day", each Date.Day([Fecha]), Int64.Type),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Inserted Day", "Merged", each Text.Combine({"T", Text.From([Quarter], "es-MX")}), type text),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Merged Column", "Month Name", each Date.MonthName([Fecha]), type text),
+				    #"Inserted First Characters" = Table.AddColumn(#"Inserted Month Name", "First Characters", each Text.Start([Month Name], 3), type text),
+				    #"Inserted Day of Week" = Table.AddColumn(#"Inserted First Characters", "Day of Week", each Date.DayOfWeek([Fecha]), Int64.Type),
+				    #"Inserted Week of Year" = Table.AddColumn(#"Inserted Day of Week", "Week of Year", each Date.WeekOfYear([Fecha]), Int64.Type),
+				    #"Inserted Week of Month" = Table.AddColumn(#"Inserted Week of Year", "Week of Month", each Date.WeekOfMonth([Fecha]), Int64.Type),
+				    #"Inserted End of Week" = Table.AddColumn(#"Inserted Week of Month", "End of Week", each Date.EndOfWeek([Fecha],Day.Monday), type date),
+				    #"Inserted Day of Year" = Table.AddColumn(#"Inserted End of Week", "Day of Year", each Date.DayOfYear([Fecha]), Int64.Type),
+				    #"Inserted Day Name" = Table.AddColumn(#"Inserted Day of Year", "Day Name", each Date.DayOfWeekName([Fecha]), type text),
+				    #"Inserted First Characters1" = Table.AddColumn(#"Inserted Day Name", "First Characters.1", each Text.Start([Day Name], 3), type text),
+				    #"Inserted Merged Column1" = Table.AddColumn(#"Inserted First Characters1", "Merged.1", each Text.Combine({Text.From([Year], "es-MX"), [Merged]}, "/"), type text),
+				    #"Inserted First Characters2" = Table.AddColumn(#"Inserted Merged Column1", "First Characters.2", each Text.Start([Custom], 6), type text),
+				    #"Split Column by Position" = Table.SplitColumn(#"Inserted First Characters2", "First Characters.2", Splitter.SplitTextByPositions({0, 4}, false), {"First Characters.2.1", "First Characters.2.2"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Split Column by Position",{"First Characters.2.1", "First Characters.2.2"},Combiner.CombineTextByDelimiter("/", QuoteStyle.None),"Merged.3"),
+				    #"Inserted Merged Column2" = Table.AddColumn(#"Merged Columns", "Merged.2", each Text.Combine({Text.From([Year], "es-MX"), "/", [First Characters]}), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column2",0,7,Replacer.ReplaceValue,{"Day of Week"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value",{{"Custom", "FechaSK"}, {"Year", "#Año"}, {"Quarter", "#Trimestre"}, {"Month", "#Mes"}, {"Day", "#Día"}, {"Merged", "Trimestre"}, {"Month Name", "Mes"}, {"First Characters", "MesCorto"}, {"Day of Week", "#DíaSemana"}, {"Week of Year", "#SemanaAño"}, {"Week of Month", "#SemanaMes"}, {"End of Week", "CierreSemana"}, {"Day of Year", "#DíaAño"}, {"Day Name", "Día"}, {"First Characters.1", "DíaCorto"}, {"Merged.1", "AñoTrimestre"}, {"Merged.3", "Año#Mes"}, {"Merged.2", "AñoMesCorto"}}),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Renamed Columns1", "Start of Month", each Date.StartOfMonth([Fecha]), type date),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Start of Month",{{"Start of Month", "InicioMes"}}),
+				    #"Inserted End of Month" = Table.AddColumn(#"Renamed Columns2", "End of Month", each Date.EndOfMonth([Fecha]), type date),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Inserted End of Month",{{"End of Month", "FinMes"}})
+				in
+				    #"Renamed Columns3"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,71 @@
+table Dim_Productos
+	lineageTag: 85bbf147-9ca9-4147-993b-22eb4d162bcf
+
+	column producto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dc33be06-2eb5-492f-b71e-6641ca3a822c
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto
+		dataType: string
+		lineageTag: 9ef2ab9c-22f2-42f6-978b-3f73374dfed1
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: c05e37f0-be9b-4bd1-8aec-660a7c73b3ff
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_lista
+		dataType: double
+		lineageTag: 1e23730d-86f6-44b2-80b0-236416d62019
+		summarizeBy: none
+		sourceColumn: precio_lista
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo_unitario
+		dataType: double
+		lineageTag: cd2e7049-663c-4f27-8259-b8ca7969ebda
+		summarizeBy: none
+		sourceColumn: costo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column activo
+		dataType: string
+		lineageTag: c9717143-9120-4d82-b5ff-311fba65fd1f
+		summarizeBy: none
+		sourceColumn: activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Productos = m
+		mode: import
+		source =
+				let
+				    Origen = Productos,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"activo", type text}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","true","Si",Replacer.ReplaceText,{"activo"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","false","No",Replacer.ReplaceText,{"activo"})
+				in
+				    #"Valor reemplazado1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

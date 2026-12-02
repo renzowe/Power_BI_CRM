@@ -1,0 +1,82 @@
+table Dim_Campana
+	lineageTag: 3d31fd5a-3f74-404f-85b0-ebfcc71b4d42
+
+	column campana_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c94ba48-5865-4e24-a8ce-b3193f5448f1
+		summarizeBy: none
+		sourceColumn: campana_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_campana
+		dataType: string
+		lineageTag: 06854e25-1fd8-4664-8a9d-a5c8255c59dd
+		summarizeBy: none
+		sourceColumn: nombre_campana
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: 0a767361-c135-4ecd-bc26-9ffb1b2dbdd3
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a7bf7a6-6a0c-4109-8c81-695567a4aae5
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		variation Variación
+			isDefault
+			relationship: 2b5ba43b-b2ed-46b9-911f-47ac6ed536cf
+			defaultHierarchy: LocalDateTable_0440d9e6-e4ee-47ee-ad19-efeec7b6c8f1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 181492ea-4c0f-4e30-8e5d-cb6d129db170
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		variation Variación
+			isDefault
+			relationship: d1019728-65a8-4127-a4bf-cd5cfed922f0
+			defaultHierarchy: LocalDateTable_d8d2abd7-1b1f-4608-8023-89749a959eb4.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column incentivo
+		dataType: double
+		lineageTag: 5cfcad17-3141-460e-913a-23296eb4bc27
+		summarizeBy: sum
+		sourceColumn: incentivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Campana = m
+		mode: import
+		source =
+				let
+				    Origen = Campanas
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

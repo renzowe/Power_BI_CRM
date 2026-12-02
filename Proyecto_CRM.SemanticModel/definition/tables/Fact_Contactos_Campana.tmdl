@@ -1,0 +1,94 @@
+table Fact_Contactos_Campana
+	lineageTag: 5b078122-bca6-4186-8f39-a68277b61e5b
+
+	column contacto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 322e8159-ed1a-4d34-9367-b18a3ebf7bf4
+		summarizeBy: sum
+		sourceColumn: contacto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campana_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b7322f9-c901-4af0-84bf-87b5c191f115
+		summarizeBy: none
+		sourceColumn: campana_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b3965d5c-93e3-4dd3-a6c6-c3f9692b7351
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_contacto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dce5fa66-2eb7-4fb7-ad0d-6bb7944d22d6
+		summarizeBy: none
+		sourceColumn: fecha_contacto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column respondio
+		dataType: string
+		lineageTag: 777262e5-9c2f-4143-97a5-23314abe1ba8
+		summarizeBy: none
+		sourceColumn: respondio
+
+		annotation SummarizationSetBy = Automatic
+
+	column compro_despues
+		dataType: string
+		lineageTag: 1fb509d2-d102-44f9-8464-538b09e902e7
+		summarizeBy: none
+		sourceColumn: compro_despues
+
+		annotation SummarizationSetBy = Automatic
+
+	column importe_compra
+		dataType: double
+		lineageTag: e151650b-6218-4c3a-9057-22b73a458215
+		summarizeBy: sum
+		sourceColumn: importe_compra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column grupo_experimento
+		dataType: string
+		lineageTag: 82dbab28-43fc-4d67-a27f-c43bac8d83cf
+		summarizeBy: none
+		sourceColumn: grupo_experimento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Contactos_Campana = m
+		mode: import
+		source =
+				let
+				    Origen = ContactosCampana,
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"respondio", type text}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","true","Si",Replacer.ReplaceText,{"respondio"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","false","No",Replacer.ReplaceText,{"respondio"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado1",{{"compro_despues", type text}}),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Tipo cambiado1","true","Si",Replacer.ReplaceText,{"compro_despues"}),
+				    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2","false","No",Replacer.ReplaceText,{"compro_despues"}),
+				    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado3",null,0,Replacer.ReplaceValue,{"importe_compra"})
+				in
+				    #"Valor reemplazado4"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
